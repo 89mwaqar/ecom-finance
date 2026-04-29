@@ -22,6 +22,7 @@ app.get('/health', (req, res) => {
   res.json({ success: true, message: 'Server running' });
 });
 
+app.use('/api/auth', require('./routes/auth'));
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
