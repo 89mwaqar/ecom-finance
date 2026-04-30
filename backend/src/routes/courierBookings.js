@@ -1,0 +1,15 @@
+const router = require('express').Router();
+const auth = require('../middleware/auth');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+const { getBookings, createBooking, previewCourierCsv, importCourierCsv, updateBookingStatus, getReturns, confirmReturn, getClaims, updateClaim } = require('../controllers/courierBookingsController');
+router.get('/', auth, getBookings);
+router.post('/', auth, createBooking);
+router.post('/preview-csv', auth, upload.single('file'), previewCourierCsv);
+router.post('/import-csv', auth, importCourierCsv);
+router.put('/:id/status', auth, updateBookingStatus);
+router.get('/returns', auth, getReturns);
+router.post('/returns/confirm', auth, confirmReturn);
+router.get('/claims', auth, getClaims);
+router.put('/claims/:id', auth, updateClaim);
+module.exports = router;

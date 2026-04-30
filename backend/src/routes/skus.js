@@ -1,0 +1,12 @@
+const router = require('express').Router();
+const auth = require('../middleware/auth');
+const { getSkus, createSku, updateSku, deleteSku, addMapping, deleteMapping, getCostHistory, fuzzyMatch } = require('../controllers/skusController');
+router.get('/', auth, getSkus);
+router.post('/', auth, createSku);
+router.put('/:id', auth, updateSku);
+router.delete('/:id', auth, deleteSku);
+router.post('/:id/mappings', auth, addMapping);
+router.delete('/mappings/:mappingId', auth, deleteMapping);
+router.get('/:id/cost-history', auth, getCostHistory);
+router.get('/fuzzy-match', auth, fuzzyMatch);
+module.exports = router;

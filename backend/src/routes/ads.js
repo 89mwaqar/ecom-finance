@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const auth = require('../middleware/auth');
+const { getAdsSpend, createAdsSpend, updateAdsSpend, deleteAdsSpend, getTopups, createTopup, deleteTopup } = require('../controllers/adsController');
+router.get('/', auth, getAdsSpend);
+router.post('/', auth, createAdsSpend);
+router.put('/:id', auth, updateAdsSpend);
+router.delete('/:id', auth, deleteAdsSpend);
+router.get('/topups', auth, getTopups);
+router.post('/topups', auth, createTopup);
+router.delete('/topups/:id', auth, deleteTopup);
+module.exports = router;

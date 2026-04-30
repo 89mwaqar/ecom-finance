@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const auth = require('../middleware/auth');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+const { getOrders, previewCsv, importOrders, updateOrderStatus, getUndispatchedOrders } = require('../controllers/ordersController');
+router.get('/', auth, getOrders);
+router.get('/undispatched', auth, getUndispatchedOrders);
+router.post('/preview-csv', auth, upload.single('file'), previewCsv);
+router.post('/import', auth, importOrders);
+router.put('/:id/status', auth, updateOrderStatus);
+module.exports = router;
